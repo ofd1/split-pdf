@@ -15,6 +15,7 @@ def split_pdf():
     
     # Criar um buffer para armazenar um arquivo ZIP com os PDFs separados
     memory_file = io.BytesIO()
+    original_name = file.filename.rsplit('.', 1)[0]
     with zipfile.ZipFile(memory_file, 'w') as zf:
         for i in range(len(reader.pages)):
             writer = PdfWriter()
@@ -24,7 +25,7 @@ def split_pdf():
             writer.write(packet)
             packet.seek(0)
             
-            zf.writestr(f"pagina_{i+1}.pdf", packet.read())
+            zf.writestr(f"{original_name}_p{i+1}.pdf", packet.read())
     
     memory_file.seek(0)
     return send_file(memory_file, mimetype='application/zip', 
